@@ -1,5 +1,5 @@
 const express = require('express')
-const userRoute = require("./user.route")
+const userRoute = require("./routes/user.route.js")
 const app = express()
 
 app.use(express.json())
