@@ -1,8 +1,11 @@
 const express = require('express')
 const userRoute = require("./routes/user.route.js")
+const taskRoute = require("./routes/task.route.js")
 const app = express()
 
 app.use(express.json())
+
+app.use(taskRoute)
 
 app.use(userRoute)
 
