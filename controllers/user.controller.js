@@ -18,14 +18,12 @@ const POST = (req, res) => {
     if (!(body && body.name && body.age))
         return res.json({ message: 'Body, name or age required' })
     let users = readFile('users.json', 'utf-8')
-    users = users ? JSON.parse(users) : []
-    console.log(users)
     users.push({
         id: users[users.length - 1] ? users[users.length - 1].id + 1 : 1,
         name: body.name,
         age: body.age,
     })
-    writeFile('users.json', JSON.stringify(users, null, 4))
+    writeFile('users.json', users)
     return res.json({
         message: 'Success',
         data: users,
@@ -39,7 +37,7 @@ const UPDATE = (req, res) => {
     if (!user) return res.json("user not faund")
     user.name = body?.name ? body.name : user.name
     user.age = body?.age ? body.age : user.age
-    writeFile('users.json', JSON.stringify(users, null, 4))
+    writeFile('users.json', users)
 }
 const DELETE = (req, res) => {
     const id = req.params.id
@@ -47,7 +45,7 @@ const DELETE = (req, res) => {
     users = users ? JSON.parse(users) : []
     let user = user.find((el) => el.id != id)
     if (!user) return res.json("user not faund")
-    writeFile('users.json', JSON.stringify(users, null, 4))
+    writeFile('users.json', users)
 }
 module.exports = {
     GET, GET_BY_ID, POST, UPDATE, DELETE
