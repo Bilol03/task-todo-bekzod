@@ -4,12 +4,12 @@ const route = express.Router()
 
 route.get('/tasks', GET)
 
-route.get('/task:id', GET_BY_ID)
+route.get('/task/:id', GET_BY_ID)
 
 route.post('/tasks', POST)
 
-route.put('/task:id', UPDATE)
+route.put('/task/:id', UPDATE)
 
-route.delete('/task:id', DELETE)
+route.delete('/task/:id', DELETE)
 
 module.exports = route
